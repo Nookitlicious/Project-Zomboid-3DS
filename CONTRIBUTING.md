@@ -1,0 +1,3 @@
+# Contributing
+
+Contribution workflow (once public release and licensing are approved): fork, branch from `main`, make a focused change, run the relevant host tests, describe physical console testing or mark it untested, and open a pull request. Preserve existing save IDs, Old 3DS memory limits, 90-minute day and single-player scope. Do not commit generated data, proprietary assets, private logs or compiled outputs. Use `bash tests/run30b.sh` for current focused tests. Disclose substantial AI-assisted changes and independently check them. License terms must be settled before accepting external contributions.

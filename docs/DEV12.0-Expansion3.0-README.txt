@@ -1,0 +1,11 @@
+Expansion 3.0 integrated development candidate (2.9 + selected 3.0 scope)
+Source bases: exact distributed Expansion 2.7 or 2.8. No proprietary assets included.
+- Retain 2.8 survival and audio; original actor atlas and cache unchanged.
+- Zombie sight, movement-dependent hearing, short last-known-position investigation; same active cap, not a full horde or migration simulation.
+- Low/Normal/High/None population and existing loot rarity; infection Standard/Bites only/Off on new survivor summary. Existing worlds retain settings and generated zombies.
+- Contextual original loot pools for kitchens, bedrooms, bathrooms and workshops using packed furniture, wall and original room boundaries; fallback generic pools retained. Not exact building/room names (police, hospitals etc).
+- Closed ground-floor doors can be barricaded and boards removed with materials/tools; existing construction retained. Original board artwork required.
+- Expanded safe simple recipe parser: module fallback, whole clothing/container inputs and destroy, kept tools and expanded alternatives; no arbitrary Lua or drainable/learned recipe support. Actual recipe coverage must be measured from local B41 export.
+- Optional save v13 extension for nondefault infection/no-zombie settings; existing saves readable; keep backups for downgrade. No reset/reroll of existing containers.
+- Local preparation order: prepare_items27.py --game GAME --sd G:/; prepare_survival28.py; prepare_rooms29.py --game GAME; prepare_audio28.py --game GAME --sd G:/ (verified existing audio retained). Then install11.sh /g in devkitPro MSYS2. No character, map or icon reconversion.
+- Host synthetic tests only, no native compiler/hardware verification. Actual original audio extraction and room/recipe coverage need local reports. No vehicles or multiplayer.

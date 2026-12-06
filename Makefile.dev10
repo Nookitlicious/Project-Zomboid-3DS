@@ -1,0 +1,15 @@
+.DEFAULT_GOAL := all
+ifeq ($(strip $(DEVKITARM)),)
+$(error DEVKITARM not set; use devkitPro MSYS2)
+endif
+include $(DEVKITARM)/3ds_rules
+ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
+CFLAGS := -O2 -g -Wall -mword-relocations -ffunction-sections $(ARCH) -D__3DS__ -I$(CTRULIB)/include -I$(DEVKITPRO)/portlibs/3ds/include
+LDFLAGS := -specs=3dsx.specs $(ARCH) -Wl,--gc-sections -L$(CTRULIB)/lib -L$(DEVKITPRO)/portlibs/3ds/lib
+LIBS := -lcitro2d -lcitro3d -lctru -lz -lm
+all: zomboid3ds-dev10-gameplay.3dsx
+zomboid3ds-dev10-gameplay.elf: source/dev10_main.c $(wildcard source/*.h)
+	$(CC) $(CFLAGS) $< $(LDFLAGS) $(LIBS) -o $@
+zomboid3ds-dev10-gameplay.3dsx: zomboid3ds-dev10-gameplay.elf
+	3dsxtool $< $@ --smdh=branding/icon.smdh
+.PHONY: all

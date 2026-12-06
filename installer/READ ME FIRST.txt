@@ -1,0 +1,60 @@
+PROJECT ZOMBOID 3DS — Installer 3.1 developer preview
+Nookitlicious | Unofficial native Build 41 engine reimplementation
+
+TEST IT IN THREE STEPS
+1. Extract the entire ZIP into Downloads.
+2. Insert your existing 3DS SD card. Double-click "Install Project Zomboid 3DS.cmd".
+3. Check the game and SD drive, then click INSTALL. Leave the card connected.
+   On success, safely eject it and open FBI > SD > cias on the 3DS.
+   Install Project-Zomboid-Dev12.0-Expansion3.0b.cia.
+
+This preview is for the existing developer setup. It is not the public clean-install
+release, and it cannot prepare a blank SD from an untouched Steam install. It uses
+Python 3.11+, Tkinter and the already-installed devkitPro MSYS2 toolchain behind the
+window; there are no commands to type. The GUI is not yet a standalone .exe.
+It supports exact source versions 2.7, 2.8, 3.0, 3.0a, and 3.0b. It installs the
+unchanged 3.0b gameplay engine, not a new gameplay build labeled 3.1.
+
+Default automatic detection: Steam library paths, Nintendo SD drive, Downloads/
+zomboid-dev11-integrated, Downloads/zomboid3ds-prealpha0261, and common devkitPro
+paths. Developer settings allows alternate source/header/bash locations. If more
+than one game or SD is found, the installer asks you to choose rather than guessing.
+
+Checks source manifests, existing full-world markers and matching registry ID;
+updates source with the original guarded 3.0/3.0b patches where needed; refreshes
+local item/crafting/room metadata; verifies existing actors and optional appearance
+atlas; reuses verified modern28 audio and structurally valid tall-fence sidecars;
+otherwise runs the existing audio/fence preparation. Calls the original native build
+and strict CIA installer; checks installed CIA/3DSX hashes against the build.
+It does NOT regenerate the existing map, character assets or item icons. The existing
+native installer backs up saves and old build files. No SD formatting, no administrator
+privileges, no Steam file writes, no copyrighted game asset bundle. World checks are
+marker/presence checks, not a full read of millions of chunks. It requires enough free
+space for the native installer's copies/backups. The fence check is structural; audio
+may contain unresolved original events, as in the existing converter.
+
+If a step fails, use "Open installation log" and send the log after reviewing paths.
+Completed source/metadata stages can be reused; a failed install never reports success.
+No automatic rollback of completed stages. The original source patch backup mechanism
+and native save backups are preserved. Do not run another update during installation.
+
+PUBLIC RELEASE BLOCKERS
+The supplied handoff includes World261 -> World12 conversion, but not the original
+Steam -> World261 export pipeline, the original UI/player asset conversion, or the
+real local game_data.h generator. No current precompiled CIA is supplied. A public
+installer needs these original code tools, a reproducible precompiled engine strategy
+(the current engine compiles against locally generated headers), bundled runtime and
+third-party converter dependencies, a blank-SD end-to-end test and hardware validation.
+Do not distribute private generated headers or owned game assets. Do not use test
+fixtures in playable builds. To help recover the missing converter code, double-click
+"Collect Original Converter Tools.cmd". It explicitly asks consent, collects only
+candidate small source scripts from old development folders, and writes a ZIP to
+Downloads. Review it before sharing; nothing is sent automatically.
+
+HOST TESTS
+10 host test methods passed, including all five real source manifests/patch paths,
+private generated file preservation, Build42-style layout rejection, blank/incomplete
+SD marker rejection, wrong/modified source rejection, child failure, quoting and
+fence sidecar structure. The GUI opened under Linux Tk/Xvfb at its intended size.
+Windows launcher, Windows device discovery, actual converters, native compilation,
+CIA launch and Old 3DS performance still need your real-PC/console test.

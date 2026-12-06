@@ -1,0 +1,16 @@
+PROJECT ZOMBOID 3DS - Dev12.0 Expansion 2.8 Essential Survival & Audio
+Guarded development candidate, exact Expansion 2.7 baseline only.
+
+Apply using py -3 zomboid-dev120-expansion28-patch/apply128.py <source>.
+In the source directory run:
+  py -3 catalog-tool/prepare_survival28.py
+  py -3 tools/prepare_audio28.py --game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid" --sd G:/
+The audio converter can discover vgmstream-cli in PATH or Downloads, or accept --decoder PATH. It retains original modern262b assets and fills matched event variants from local banks/loose assets. Missing events are reported, not fabricated. If no decoder or no matching samples, existing audio is retained. Use --refresh only to retry with additional assets or decoder. The new pack is separate; no deletion of earlier sound assets. No game assets included.
+Run in devkitPro MSYS2: bash install11.sh /g
+Install G:\cias\Project-Zomboid-Dev12.0-Expansion2.8.cia through FBI.
+
+Building > Gardening > Survival provides new timed actions. Select imported seeds in inventory to choose crop. Rain collectors consume four planks, nails and garbage bags plus a retained hammer. Forage on grass; fishing requires an exported outdoor unsafe-water fixture, a supported rod and bait. Generator actions require eligible portable generator, filled and empty fuel containers; original heavy generators may be excluded by the registry. A running generator provides local power (12-tile square), not water. Added local powered refrigeration and cooking checks. Existing character graphics untouched. New crops use shared crop artwork; rain collector/generator placement is state-based, not new world sprites. Placement, fishing, crop yield and foraging are simplified, not full PC simulation. No new vehicles or multiplayer. No exact room-specific loot, additional zombie AI, new sandbox settings, trapping, or complete recipe/item parity implemented here.
+
+New sparse state is saved in a CRC-protected v12 extension; older saves remain readable. Back up SD saves before testing; older builds cannot read v12. Existing world, catalog IDs and art retained. Audio uses bounded effect preload, variants, mono 22.05 kHz effects and stereo 32 kHz streamed music/ambience. Unmatched events use existing fallback; not every original FMOD event or dynamic music feature is implemented.
+
+Host tests: run28 (synthetic registry, portable generator, crop/collector/forage/fish logic, save reload, synthetic audio converter), run25, run26, run27, run12next passed. Actual original asset availability, decoder invocation on real banks, native compiler, hardware FPS/audio quality and hardware save migration remain unverified. Send Dev28-survival-report.json and G:\3ds\zomboid3ds261\modern28\report.json for actual coverage.

@@ -1,0 +1,14 @@
+#define _POSIX_C_SOURCE 200809L
+#define main mock_native_entry
+#include "../source/dev10_main.c"
+#undef main
+#include <assert.h>
+static int find_kind(const char *name){for(int i=ITEMS_BUILTIN;i<ITEMS;i++)if(!strcmp(item_name(i),name))return i;return -1;}
+int main(void){assert(cat11_ready()&&recipe11_count()==2);int fruit=find_kind("Fruit"),drink=find_kind("Drink"),raw=find_kind("RawMeat"),special=find_kind("Special"),a=find_kind("MaterialA"),b=find_kind("MaterialB"),p=find_kind("Product");assert(fruit>=0&&drink>=0&&raw>=0&&special>=0&&a>=0&&b>=0&&p>=0);assert(cat11_pick_loot(1,0)==drink&&cat11_pick_loot(1,UINT32_MAX)==fruit&&cat11_pick_loot(2,0)==-1);unsigned seed=42;int fa=0,fb=0;for(int j=0;j<1000;j++){int k=l15_weighted_loot(&seed,1);assert(k==fruit||k==drink);fa+=k==fruit;fb+=k==drink;}assert(fa>fb*3&&fa<fb*7);assert(is_food(fruit)&&is_food(drink)&&!is_food(raw)&&!is_food(special));
+ memset(&surv,0,sizeof surv);surv.hp=100;surv.hunger=40;surv.thirst=60;assert(inv_add(&surv,fruit));food_age_tick(&surv,3*240);assert(!strcmp(food_state(fruit,surv.items[0].age)," (Stale)"));unsigned id=inv_first(&surv,fruit);assert(q_item(&queue,&surv,id));q_tick(&queue,&surv,sim_grid,sim_base[0],0,0,10,0,0);assert(!surv.bag[fruit]&&surv.hunger==60&&surv.thirst==65);
+ assert(inv_add(&surv,fruit));food_age_tick(&surv,5*240);surv_use(&surv,fruit);assert(surv.bag[fruit]==1&&surv.hunger==60);assert(inv_add(&surv,drink));surv.hunger=100;surv.thirst=50;surv_use(&surv,drink);assert(!surv.bag[drink]&&surv.thirst==65);
+ assert(inv_add(&surv,a)&&inv_add(&surv,a)&&inv_add(&surv,b));assert(recipe11_can(&surv,0));surv.hot[0]=inv_first(&surv,a);assert(q_start(&queue,&surv,Q_IMPORTED,0,0));q_tick(&queue,&surv,sim_grid,sim_base[0],0,0,10,1,0);assert(!queue.type&&surv.bag[a]==2&&!surv.bag[p]);assert(q_start(&queue,&surv,Q_IMPORTED,0,0));q_tick(&queue,&surv,sim_grid,sim_base[0],0,0,10,0,0);assert(!surv.bag[a]&&!surv.bag[b]&&surv.bag[p]==1&&!surv.hot[0]);assert(!recipe11_execute(&surv,0)&&surv.bag[p]==1);
+ assert(dashboard_hit(HUD_RECIPES,100,180)==ACT_IMPORTED_PAGE&&dashboard_hit(HUD_IMPORTED,10,120)==ACT_IMPORTED_PREV&&dashboard_hit(HUD_IMPORTED,280,190)==ACT_IMPORTED_EXEC);
+ /* Same world save format and original hash survive a crafted item round trip. */
+ info.chunks=20;game_loaded=1;game_seed=123;surv.world_seed=123;surv.rng=123;surv.temperature=37;surv.stamina=100;body_init(&surv.body);strcpy(surv.name,"Test");assert(g12_checkpoint("dev11.sav",301.5,302.5,0));double x,y;int dir;assert(g12_load("dev11.sav",&x,&y,&dir));assert(surv.bag[p]==1&&surv.bag[fruit]==1&&surv.items[inv_find(&surv,inv_first(&surv,fruit))].age>=5);
+ puts("PASS: imported food age, stale and rotten handling, drink-only food, timed crafting, cancellation, stable inventory IDs, touch mapping, v7 save round trip");return 0;}

@@ -1,0 +1,3 @@
+# Windows installer 3.1 — developer preview
+
+This is the existing GUI source, not a standalone player installer. The original guarded update payloads are intentionally not duplicated in this clean repository. To run this exact preview, extract the previously distributed installer preview bundle (including its `patches/` folder) and use its launcher. It requires the existing 2.7–3.0b development checkout, original generated header, converted SD world, Python and devkitPro. Blank-SD installation, precompiled binary integration and standalone Windows packaging are pending. See [the build guide](../docs/BUILDING.md).

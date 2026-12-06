@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "styles": [
+    {
+      "male": {"skin": 3, "hair": "CrewCut", "hair_texture": "Hair_Blonde", "beard": "None", "shirt": "SportGreen", "trousers": "CamoGreen", "shoes": "Trainers_Black"},
+      "female": {"skin": 3, "hair": "PonyTail", "hair_texture": "F_Hair_Blonde", "beard": "None", "shirt": "SportGreen", "trousers": "CamoGreen", "shoes": "Trainers_Black"}
+    },
+    {
+      "male": {"skin": 5, "hair": "Messy", "hair_texture": "F_Hair_Brown", "beard": "Goatee", "shirt": "SportRed", "trousers": "DenimBlack", "shoes": "Trainers_Red"},
+      "female": {"skin": 5, "hair": "Long", "hair_texture": "F_Hair_Black", "beard": "None", "shirt": "SportRed", "trousers": "DenimBlack", "shoes": "Trainers_Red"}
+    }
+  ]
+}

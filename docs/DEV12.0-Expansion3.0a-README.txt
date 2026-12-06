@@ -1,0 +1,33 @@
+Project Zomboid 3DS - Dev12.0 Expansion 3.0a - Visual polish and tutorial
+
+Exact base: distributed Expansion 3.0. Apply with apply130a.py to the local
+zomboid-dev11-integrated folder. All tracked hashes are checked before changes;
+changed source files are backed up. No generated headers, owned asset atlases,
+World12, SD files or saves are modified by applying the patch.
+
+Changes:
+* Separate terrain, low outdoor decor, and structural/actor draw-order strata.
+  Low decor is conservatively classified using exported flags, collision,
+  container metadata and sprite dimensions, not original sprite names. Walls,
+  tall foliage, furniture, upper floors and LOS retain their prior rules.
+  Video showed intermittent clipping, but the root cause is not yet proven.
+* Original title art retained; bottom menu has plain labels, selection highlight,
+  updated version label and optional Tutorial before Quit.
+* Tutorial starts a normal survivor in an empty world slot and provides nine
+  actual-action coaching steps. SELECT + Y dismisses it. No special map, forced
+  inventory, invulnerability, or separate save format. Progress is session-only;
+  returning to the menu or dying ends it. Tutorial starts only with a free slot.
+* Read-only tools/inspect_zombies30a.py checks raw idle/walk atlas silhouettes
+  and generates local contact sheets. Heuristic flags need human review.
+* Exit actor diagnostics now count low-decor sorting and original/marker zombie
+  draw calls (stereo views can count twice). No change to actor cache or atlas.
+
+After successful patch, compile using bash install11.sh /g in devkitPro MSYS2.
+Existing verified 3.0 item, room and audio preparation is required by installer.
+FBI: G:/cias/Project-Zomboid-Dev12.0-Expansion3.0a.cia
+No new asset conversion required for already-prepared 3.0 installations.
+
+Host tests: run30a.sh exercises menu hit geometry, tutorial progression,
+structural exclusions, ordering, LOS safeguards, mocked draw and a synthetic
+clipped RGBA4 frame diagnostic; run30.sh exercises prior gameplay regression.
+Native compilation, GPU rendering and Old 3DS testing remain unverified.

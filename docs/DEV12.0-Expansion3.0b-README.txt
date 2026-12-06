@@ -1,0 +1,10 @@
+Expansion 3.0b - Tall fences and cloth wound treatment
+Exact distributed 3.0 or 3.0a source required. Patch backs up changed files and retains local generated data.
+Cloth scraps and imported bandage aliases are usable from inventory or Health; no item consumed without an uncovered wound. Crafting remains available.
+Tall fences use a separate optional World12 sidecar generated from the user's original Build 41 files. Only explicit TallHoppableN/W ground-level edges matching existing world collision are accepted. Ordinary walls, doors, windows and unsafe landings remain blocked. Reuses existing fence animation with longer traversal and higher stamina cost. No world or animation regeneration.
+PowerShell from patched source:
+py -3 .\tools\prepare_fences30b.py --game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid" --world "G:\3ds\zomboid3ds-dev10-gameplay\world12"
+If conversion fails, send output; existing world stays intact. Actual Build 41 flag coverage unverified. Converter tested with synthetic tile definitions, map data and packed world.
+MSYS2: bash install11.sh /g
+FBI: G:\cias\Project-Zomboid-Dev12.0-Expansion3.0b.cia
+Host regression tests only; native compilation and hardware validation pending. Save format unchanged from 3.0a.

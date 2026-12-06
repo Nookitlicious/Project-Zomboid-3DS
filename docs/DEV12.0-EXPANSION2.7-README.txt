@@ -1,0 +1,52 @@
+Project Zomboid 3DS — Dev12.0 Expansion 2.7 — Non-vehicle item coverage
+Native single-player Build 41 engine reimplementation; Nookitlicious.
+Exact supported source baselines: Expansion 2.6, 2.5, or 2.3a. Backup created by patch.
+
+1. Extract package in Downloads. In PowerShell:
+   py -3 .\zomboid-dev120-expansion27-patch\apply127.py ".\zomboid-dev11-integrated"
+2. In the source root run:
+   py -3 .\catalog-tool\prepare_items27.py --game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid" --sd "G:/"
+   py -3 .\catalog-tool\prepare_items27.py --verify
+3. devkitPro MSYS2: cd ~/Downloads/zomboid-dev11-integrated
+   export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+   bash install11.sh /g
+4. FBI: G:\cias\Project-Zomboid-Dev12.0-Expansion2.7.cia
+
+New distribution importer reads literal positive-weight item and junk lists across
+ProceduralDistributions.lua, Distributions.lua, SuburbsDistributions.lua, with
+six existing furniture classes. Each eligible carryable non-vehicle registry
+item is assigned either original weighted loot or a rare custom fallback.
+Vehicle-exclusive category/known-part family filtering also applies to new
+corpse loot and imported recipes. Mixed-purpose supplies stay. Original item IDs,
+icons, names and existing saves are preserved. Actual list counts and excluded
+keys appear in Dev27-item-coverage.json and Dev27-item-coverage.csv. Review keys:
+classification is not a complete semantic analysis of arbitrary Lua or items.
+Unclassified or currently unsupported actions are not reported as full support.
+Noncarryable/hidden/internal items are excluded. Existing generated loot remains
+unchanged, including any vehicle parts already saved. New survivor recommended
+for checking changed distribution. Same six broad container classes remain;
+original room names aren't present in the packed world. Rare fallback is NOT
+vanilla loot and may expose crafting-only items; no literal room/zone parity.
+
+Construction/barricades accept actual imported planks/nails; native crafting
+uses imported sheets/ripped sheets, gardening accepts matching cabbage seeds.
+Compatible literal recipes support plain food ingredients/results, preserve
+relative freshness, reject rotten inputs and permit output quantities up to
+inventory capacity (64). Explicit detachable magazine firearm metadata adds
+magazine filling, firing, ejection, emptying, storage, and save round counts.
+Use a magazine with matching rounds in inventory; selecting a magazine fills
+it if loose matching ammunition is available and it isn't full, otherwise
+empties it. Equip gun and reload from More Actions. Unload ejects magazine
+without destroying its rounds. First matching magazine in main inventory is
+used; matching magazines cannot be moved while firearm is loaded. This is
+simplified native handling; no attachment/real-time chamber simulation.
+
+All appearance/world/audio resources unchanged; no extra GPU texture pages.
+No new save file schema. Upgrading existing v7/8/10/11 saves supported; do not
+load newly equipped detachable firearms in older versions; restore backups.
+A successful patch and host regression are not native compilation or device
+verification. The actual private Build 41 catalog isn't bundled; local
+preparation creates real counts and exposes remaining item-specific gaps.
+Not full Build 41 gameplay parity: generator, fishing, trapping, foraging,
+attachments, special drainables, arbitrary Lua callbacks, and room-specific
+loot behavior still require separate mechanics. No vehicles or multiplayer.

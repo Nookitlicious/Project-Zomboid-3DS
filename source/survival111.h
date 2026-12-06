@@ -1,0 +1,32 @@
+#ifndef PZ_SURVIVAL111_H
+#define PZ_SURVIVAL111_H
+/* The old v7 item and body fields are sufficient for these actions. */
+static int can_replace111(const Survival *s,unsigned id,int result){int i=inv_find(s,id);if(i<0||result<0||result>=ITEMS||(result>=ITEMS_BUILTIN&&!cat109[result-ITEMS_BUILTIN].usable))return 0;const InventoryItem *v=s->items+i;return storage_weight(s,v->in_pack)-item_weight(v->kind)+item_weight(result)<=storage_cap112(s,v->in_pack)+.001f;}
+static int cook_result111(int kind){if(kind==RAW_EGG)return COOKED_EGG;if(cat111_inplace(kind))return kind;const Cat111Cook *c=cat111_cook(kind);return c&&is_food(c->result)?c->result:-1;}
+static float cook_seconds111(int kind){const Cat111Inplace *p=cat111_inplace(kind);if(p)return p->seconds;const Cat111Cook *c=cat111_cook(kind);return kind==RAW_EGG?fmaxf(1.f,PZ_EGG_COOK/6.f):c?c->seconds:0;}
+static int cook_eligible111(const Survival *s,unsigned id){int i=inv_find(s,id);if(i<0)return 0;int k=s->items[i].kind,r=cook_result111(k);return r>=0&&!food12_cooked(k,s->items[i].age)&&can_replace111(s,id,r)&&!(food_rotten(k)>0&&s->items[i].age>=food_rotten(k))&&!(food_rotten(r)>0&&s->items[i].age>=food_rotten(r));}
+static int cook_finish111(Survival *s,unsigned id){if(!cook_eligible111(s,id))return 0;int i=inv_find(s,id),r=cook_result111(s->items[i].kind);if(cat111_inplace(r)&&r==s->items[i].kind)s->items[i].age=FOOD12_COOKED_FLAG-s->items[i].age;else if(!inv_convert(s,id,r))return 0;/* Cooking never resets elapsed freshness. */skill_gain(s,XP_COOK,2);s->msg="Food cooked";return 1;}
+static unsigned cook_pick111(const Survival *s,unsigned preferred){if(cook_eligible111(s,preferred))return preferred;for(int i=0;i<s->item_count;i++)if(cook_eligible111(s,s->items[i].id))return s->items[i].id;return 0;}
+static int drink_finish111(Survival *s,unsigned id){int i=inv_find(s,id);if(i<0)return 0;const Cat111Drink *d=cat111_drink(s->items[i].kind);if(!d||s->thirst>=99||!can_replace111(s,id,d->result)){s->msg="Cannot drink or keep empty container";return 0;}if(!inv_convert(s,id,d->result))return 0;s->items[i].age=0;s->thirst=fminf(100,s->thirst+d->thirst);s->hunger=fminf(100,s->hunger+d->hunger);s->msg="Drank; empty container kept";return 1;}
+static int wash_needed111(const Survival *s){for(int i=0;i<PARTS;i++)if(s->body.part[i].contamination>0)return 1;return 0;}
+static int wash_finish111(Survival *s){if(!wash_needed111(s))return 0;/* Surface contamination only, never cure Knox infection or remove wounds. */for(int i=0;i<PARTS;i++)s->body.part[i].contamination=fmaxf(0,s->body.part[i].contamination-12.f);s->wetness=fminf(100,s->wetness+15.f);s->msg="Washed skin; wounds still need treatment";return 1;}
+static int bandage_kind30b(int k){return k==MED||cat27_role(CLOTH,k)||cat111_bandage(k);}
+static int bandage_count111(const Survival *s){int n=0;for(int i=0;i<s->item_count;i++)n+=bandage_kind30b(s->items[i].kind);return n;}
+static unsigned bandage_pick111(const Survival *s){unsigned id=inv_first(s,MED);if(id)return id;for(int i=0;i<s->item_count;i++)if(bandage_kind30b(s->items[i].kind))return s->items[i].id;return 0;}
+static int bandage_finish111(Survival *s,unsigned id,int part){int i=inv_find(s,id);if(i<0||!bandage_kind30b(s->items[i].kind)||!body_bandage(&s->body,part)){s->msg="Select an uncovered wound and bandage";return 0;}inv_remove(s,id);s->bleeding=body_bleed(&s->body);skill_gain(s,XP_FIRST_AID,2);s->msg="Bandage applied";return 1;}
+/* For these explicitly matched non-food water IDs only, age stores integer
+ * uses already consumed. Legacy items have age zero (full). Transfer/drop
+ * already preserve this field; no save structure or ID changes. */
+static int water_used111(const InventoryItem *v,const Cat111Water *w){return v->kind==w->empty?w->uses:(int)fmaxf(0,fminf(w->uses,v->age));}
+static int water_remaining111(const InventoryItem *v){const Cat111Water *w=cat111_water(v->kind);return w?w->uses-water_used111(v,w):0;}
+static int water_sip111(Survival *s,unsigned id){int i=inv_find(s,id);if(i<0)return 0;InventoryItem *v=s->items+i;const Cat111Water *w=cat111_water(v->kind);if(!w||v->kind!=w->full||s->thirst>=99||water_remaining111(v)<=0)return 0;int used=water_used111(v,w)+1;if(used>=w->uses){if(!can_replace111(s,id,w->empty)||!inv_convert(s,id,w->empty))return 0;v->age=0;}else v->age=used;s->thirst=fminf(100,s->thirst+fminf(45.f,45.f/w->uses));s->msg="Drank from container";return 1;}
+/* Reserve units are in legacy bottle equivalents, not PC liters. */
+static unsigned refill_plan111(const Survival *s,unsigned id,int *result){int i=inv_find(s,id);if(i<0)return 0;const InventoryItem *v=s->items+i;if(v->kind==EMPTY_BOTTLE){*result=WATER;return can_replace111(s,id,*result)?1:0;}const Cat111Water *w=cat111_water(v->kind);if(!w)return 0;int used=water_used111(v,w);if(!used||!can_replace111(s,id,w->full))return 0;*result=w->full;return (used+9)/10;}
+static int refill_finish111(Survival *s,unsigned id){int result;if(!refill_plan111(s,id,&result)||!inv_convert(s,id,result))return 0;s->items[inv_find(s,id)].age=0;s->msg="Water container filled";return 1;}
+/* Non-food drainable medical items retain used-dose counts in existing age field. */
+static int medical12_mode(int k){const Cat12Medical *m=cat12_medical(k);return k==PAINKILLERS?1:k==DISINFECTANT?2:k==SPLINT?3:m?m->mode:0;}
+static unsigned medical12_pick(const Survival *s,int mode){for(int i=0;i<s->item_count;i++){const InventoryItem *v=&s->items[i];const Cat12Medical *m=cat12_medical(v->kind);if(medical12_mode(v->kind)==mode&&(!m||v->age<m->uses))return v->id;}return 0;}
+static int medical12_dose(Survival *s,unsigned id,int mode){int i=inv_find(s,id);if(i<0||medical12_mode(s->items[i].kind)!=mode)return 0;InventoryItem *v=&s->items[i];const Cat12Medical *m=cat12_medical(v->kind);if(!m)return inv_remove(s,id);if(v->age>=m->uses)return 0;if(v->age+1<m->uses){v->age+=1;return 1;}if(m->result==65535)return inv_remove(s,id);if(!can_replace111(s,id,m->result)||!inv_convert(s,id,m->result))return 0;s->items[i].age=0;return 1;}
+static int medical12_disinfect(Survival *s,unsigned id,int p){if(p<0||p>=PARTS||!s->body.part[p].wounds||s->body.part[p].contamination<=0||!medical12_dose(s,id,2))return 0;body_disinfect(&s->body,p);skill_gain(s,XP_FIRST_AID,2);return 1;}
+static int medical12_splint(Survival *s,unsigned id,int p){if(p<0||p>=PARTS||s->body.part[p].fracture<=0||s->body.part[p].splint||!medical12_dose(s,id,3))return 0;s->body.part[p].splint=1;skill_gain(s,XP_FIRST_AID,4);return 1;}
+#endif

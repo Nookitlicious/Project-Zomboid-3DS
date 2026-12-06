@@ -1,0 +1,18 @@
+#define _POSIX_C_SOURCE 200809L
+#define main mock_native_entry
+#include "../source/dev10_main.c"
+#undef main
+#include <assert.h>
+#include <unistd.h>
+static void fixture(int i,int x,int y){W10Chunk *c=chunks+i;c->state=2;c->x=x;c->y=y;memset(c->grid,0,sizeof c->grid);memset(c->meta,0,sizeof c->meta);memset(c->links,127,sizeof c->links);}
+int main(void){info.chunks=20;info.pages=1;fixture(0,30,10);fixture(1,31,10);fixture(2,32,10);double px=309.5,py=104.5;int dir=2;g12_new(555);chunks[1].grid[40]=BLOCK_W;chunks[1].meta[40]=64|1;chunks[0].meta[49]=1;g12_sync(px,py);g12_visibility(px,py,dir);float x=px-ox,y=py-oy;int id=world_nearest(sim_grid,x,y);assert(id>=0&&world_edges[id]==EDGE_WINDOW);assert(room_approx[local_cell(x,y)]!=room_approx[local_cell(x+1,y)]);assert(g12_ray(x,y,x+1,y,0));
+ assert(l15_window_start(x,y,0));world_tick(&queue,&surv,sim_grid,&x,&y,3,0,0);l15_commit_edge(id);assert(surv.windows[id]==WIN_OPEN);assert(l15_board_start(x,y,3));l15_board_tick(x,y,4,0);assert(surv.curtains[id]);assert(!g12_ray(x,y,x+1,y,0));
+ unsigned food=inv_first(&surv,FOOD);assert(food&&l15_drop(food,x,y,0,0,0));assert(inv_find(&surv,food)<0);int n=-1;for(int i=0;i<surv.nl;i++)if(loot_ids[i]<0)n=i;assert(n>=0&&surv.l[n].kind==FOOD);g12_sync(312.5,104.5);g12_sync(px,py);g12_visibility(px,py,dir);x=px-ox;y=py-oy;id=world_nearest(sim_grid,x,y);assert(id>=0&&surv.windows[id]==WIN_OPEN&&surv.curtains[id]);assert(!g12_ray(x,y,x+1,y,0));n=-1;for(int i=0;i<surv.nl;i++)if(loot_ids[i]<0)n=i;assert(n>=0&&surv.l[n].kind==FOOD);assert(seen_cells[0][local_cell(x,y)]);
+ assert(g12_checkpoint("test15.sav",px,py,dir));g12_new(123);assert(g12_load("test15.sav",&px,&py,&dir));g12_sync(px,py);g12_visibility(px,py,dir);x=px-ox;y=py-oy;id=world_nearest(sim_grid,x,y);assert(surv.windows[id]==WIN_OPEN&&surv.curtains[id]);n=-1;for(int i=0;i<surv.nl;i++)if(loot_ids[i]<0)n=i;assert(n>=0);assert(q_take(&queue,&surv,sim_grid,x,y,n,0));q_tick(&queue,&surv,sim_grid,sim_base[0],x,y,3,0,0);g12_sync(px,py);for(int i=0;i<surv.nl;i++)assert(loot_ids[i]>=0);assert(surv.bag[FOOD]);
+ assert(inv_add(&surv,BREAD)&&inv_add(&surv,CHEESE));l15_recipe_start(PROJ_SANDWICH,x,y);assert(project_tick(&queue,&surv,sim_grid,sim_base[0],room_approx,no_surfaces,x,y,4,0)==PROJ_SANDWICH&&surv.bag[SANDWICH]);
+ assert(travel_start(&route,sim_grid,(int)x-2,(int)y,x,y));float dx,dy;assert(travel_vector(&route,sim_grid,x,y,&dx,&dy));assert(dx<0&&dy<0);
+ // Backward reader compatibility with a pre-extension V1 save.
+ assert(g12_checkpoint("test15.sav",px,py,dir));assert(!truncate("test15.sav",sizeof(G12Save)+sizeof(records)+4));assert(!g12_load("test15.sav",&px,&py,&dir));FILE *v1=fopen("test15.sav","r+b");assert(v1);G12Save h;assert(fread(&h,1,sizeof h,v1)==sizeof h);h.version=1;rewind(v1);assert(fwrite(&h,1,sizeof h,v1)==sizeof h);uint32_t crc=crc32(crc32(0,(const unsigned char*)&h,sizeof h),(const unsigned char*)records,sizeof records);assert(!fseek(v1,sizeof h+sizeof records,SEEK_SET));assert(fwrite(&crc,1,4,v1)==4);fclose(v1);g12_new(99);assert(g12_load("test15.sav",&px,&py,&dir));for(int i=0;i<L15_EDGES;i++)assert(!legacy15.edge[i].used);
+ // A damaged extension is rejected without overwriting live state.
+ FILE *f=fopen("test15.sav.bak","r+b");assert(f);assert(!fseek(f,-1,SEEK_END));int a=fgetc(f);assert(!fseek(f,-1,SEEK_END));fputc(a^1,f);fclose(f);unsigned before=game_seed;assert(!g12_load("test15.sav.bak",&px,&py,&dir));assert(game_seed==before);remove("test15.sav");remove("test15.sav.bak");
+ puts("PASS: legacy room partition, windows and curtains across chunks, drop/collect persistence, old-save compatibility, corrupt overlay rejection, original recipes and walk-to routing");return 0;}

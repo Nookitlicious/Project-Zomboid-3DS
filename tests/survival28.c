@@ -1,0 +1,17 @@
+#define _POSIX_C_SOURCE 200809L
+#define main mock_native_entry
+#include "../source/dev10_main.c"
+#undef main
+#include <assert.h>
+#include "survival28_ids.h"
+static void setup(void){ox=300;oy=100;sim_valid=1;memset(sim_grid,0,sizeof sim_grid);memset(sim_meta,0,sizeof sim_meta);memset(chunks,0,sizeof chunks);chunks[0].x=30;chunks[0].y=10;chunks[0].state=2;c16_rx=10;c16_ry=3;memset(c16_surface,1,sizeof c16_surface);}
+int main(void){assert(cat28_ready());info.chunks=20;g12_new(77);setup();double x=304.5,y=104.5;int cell=c16_cell(304,104);assert(s28_grass(304,104));assert(dashboard_hit(HUD_GARDEN,240,190)==ACT_SURVIVAL28_PAGE&&dashboard_hit(HUD_SURVIVAL28,10,42)==ACT_S28_FORAGE);
+ assert(inv_add(&surv,TROWEL)&&inv_add(&surv,I28_CARROTSEED));inv.selected=inv_first(&surv,I28_CARROTSEED);assert(s28_start(A28_PLANT,x,y));s28_tick(x+.1,y,5,1);assert(!queue.type&&surv.bag[I28_CARROTSEED]==1);assert(s28_start(A28_PLANT,x,y));s28_tick(x,y,5,0);int crop=s28_find(304,104,S28_CROP,0),p=garden_find(&surv,cell);assert(crop>=0&&p>=0&&s28_state[crop].value==I28_CARROTS&&!surv.bag[I28_CARROTSEED]);surv.garden[p].growth=1;assert(s28_start(A28_HARVEST,x,y));s28_tick(x,y,5,0);assert(surv.bag[I28_CARROTS]==3&&garden_find(&surv,cell)<0&&s28_find(304,104,S28_CROP,0)<0);
+ assert(inv_add(&surv,I28_HAMMER));for(int i=0;i<4;i++)assert(inv_add(&surv,I28_PLANK)&&inv_add(&surv,I28_NAILS)&&inv_add(&surv,I28_GARBAGEBAG));assert(s28_start(A28_COLLECTOR,x,y));s28_tick(x,y,7,0);int rain=s28_find(304,104,S28_RAIN,0);assert(rain>=0&&!surv.bag[I28_PLANK]&&!surv.bag[I28_GARBAGEBAG]);s28_calendar(255,360);assert(s28_state[rain].value>0);assert(inv_add(&surv,I28_CARROTSEED));assert(s28_start(A28_PLANT,x,y));s28_tick(x,y,5,0);p=garden_find(&surv,cell);unsigned water=s28_state[rain].value;assert(s28_start(A28_RAINWATER,x,y));s28_tick(x,y,5,0);assert(surv.garden[p].water==60&&s28_state[rain].value==water-1);
+ // A portable synthetic generator proves action logic; actual eligibility depends on local original registry.
+ assert(inv_add(&surv,I28_GENERATOR)&&inv_add(&surv,I28_GASCAN));assert(s28_start(A28_GEN_PLACE,x,y));s28_tick(x,y,6,0);int gen=s28_find(304,104,S28_GENERATOR,0);assert(gen>=0&&!surv.bag[I28_GENERATOR]);assert(s28_start(A28_GEN_REFUEL,x,y));s28_tick(x,y,5,0);assert(s28_state[gen].value==S28_FUEL_MAX&&surv.bag[I28_EMPTYPETROLCAN]);assert(s28_start(A28_GEN_SWITCH,x,y));s28_tick(x,y,5,0);assert(s28_power(4000,316,104)&&!s28_power(4000,317,104));s28_calendar(4000,4005);assert(s28_state[gen].value==235);
+ assert(s28_start(A28_FORAGE,x,y));s28_tick(x,y,7,0);assert(!s28_area_ready(304,104,S28_FORAGE));assert(!s28_start(A28_FORAGE,x,y));
+ // Fish completion consumes bait once and commits a cooldown, even when no fish caught.
+ assert(inv_add(&surv,I28_FISHINGROD)&&inv_add(&surv,I28_WORM));int bait_before=surv.bag[I28_WORM];assert(s28_commit_action((TimedAction){.all=A28_FISH,.fx=304,.fy=104,.dest=-1}));assert(surv.bag[I28_WORM]==bait_before-1&&surv.bag[I28_FISHINGROD]&&!s28_area_ready(304,104,S28_FISH));
+ assert(g12_checkpoint("s28.sav",x,y,0)&&save12.version==12);g12_new(98);int dir;assert(g12_load("s28.sav",&x,&y,&dir));assert(s28_power(4000,304,104)&&s28_state[s28_find(304,104,S28_RAIN,0)].value>0&&s28_find(304,104,S28_CROP,0)>=0);s28_calendar(4005,4245);assert(!s28_power(4245,304,104));
+ puts("PASS: timed crop planting and cancellation, actual harvest, collector materials and rain, garden irrigation, conditional generator fuel and radius, forage cooldown, fish bait, version12 save/reload");return 0;}

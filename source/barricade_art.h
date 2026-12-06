@@ -1,0 +1,7 @@
+#ifndef PZ_BARRICADE_ART_H
+#define PZ_BARRICADE_ART_H
+static C2D_SpriteSheet board_sheet;static C2D_Image board_base;
+static struct {Tex3DS_SubTexture uv;int dx,dy;} board_art[8];
+static void board_load(const char *root){char p[160],magic[16];snprintf(p,sizeof p,"%sbarricades.txt",root);FILE *f=fopen(p,"r");if(!f)return;int ok=fscanf(f,"%15s",magic)==1&&!strcmp(magic,"PZBOARD1");for(int i=0;ok&&i<8;i++){int u,v,w,h,dx,dy;ok=fscanf(f,"%d %d %d %d %d %d",&u,&v,&w,&h,&dx,&dy)==6&&w>0&&h>0&&w<=512&&h<=512&&u>=0&&v>=0&&u<=512-w&&v<=512-h&&abs(dx)<=512&&abs(dy)<=512;if(ok){board_art[i].uv=(Tex3DS_SubTexture){.width=w,.height=h,.left=u/512.f,.right=(u+w)/512.f,.top=1-v/512.f,.bottom=1-(v+h)/512.f};board_art[i].dx=dx;board_art[i].dy=dy;}}fclose(f);if(!ok)return;snprintf(p,sizeof p,"%sbarricades.t3x",root);board_sheet=C2D_SpriteSheetLoad(p);if(!board_sheet)return;board_base=C2D_SpriteSheetGetImage(board_sheet,0);if(!board_base.tex||!board_base.subtex||board_base.subtex->width!=512||board_base.subtex->height!=512){C2D_SpriteSheetFree(board_sheet);board_sheet=NULL;return;}C3D_TexSetFilter(board_base.tex,GPU_NEAREST,GPU_NEAREST);}
+static void board_draw(int orientation,int n,float x,float y,float z,float zoom,float alpha,float shade){if(!board_sheet||n<1||n>4)return;int i=orientation*4+n-1;C2D_Image im={board_base.tex,&board_art[i].uv};C2D_ImageTint tint;if(alpha<1)C2D_AlphaImageTint(&tint,alpha);else C2D_PlainImageTint(&tint,C2D_Color32(0,0,0,255),shade);C2D_DrawImageAt(im,x+board_art[i].dx*zoom,y+board_art[i].dy*zoom,z,&tint,zoom,zoom);}
+#endif
