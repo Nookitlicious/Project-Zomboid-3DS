@@ -2,15 +2,15 @@
 
 An unofficial native engine reimplementation of Project Zomboid Build 41 for Nintendo 3DS, maintained by **Nookitlicious**. Focused on Old Nintendo 3DS performance, dual-screen controls, original game assets and single-player survival.
 
-**Current development candidate:** Expansion 3.0b (pre-alpha). **Windows installer:** 3.1 developer preview. [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
+**Current development candidate:** Expansion 3.0b (pre-alpha). **Windows installer:** portable Windows x64 release candidate (not yet published). [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
 
-> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. A fresh-install player package is not ready. The CIA alone cannot run without converted game data.
+> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. The clean SD installation has passed hardware testing; the public portable package is awaiting clean-Windows validation and distribution review. The CIA alone cannot run without converted game data.
 
 ## Features
 
 - Full Kentucky world export, chunk streaming and floor-aware exploration; original graphics and audio converted from the player's PC copy.
 - Top-screen gameplay and bottom-screen touch dashboard, inventory, health, crafting, map and options.
-- Original character and zombie animations; classic and optional custom appearance presets, weapons and equipment graphics. The maintainer's local conversion verified 67,072 frames including both custom styles.
+- Original character and zombie animations; classic and optional custom appearance presets, weapons and equipment graphics. The maintainer's local conversion verified 70,272 frames (4,832 texture pages), including both custom styles.
 - Directional combat, shoving, stomping, zombie sight/hearing and configurable population; doors, windows, stairs and fences.
 - Randomized persistent container loot, backpacks, item equipment, food, water, medical treatment and a subset of original crafting recipes.
 - Simplified farming, fishing, foraging, generators, rain collectors and base construction; 90-minute active real-time default in-game day.
@@ -25,7 +25,7 @@ An unofficial native engine reimplementation of Project Zomboid Build 41 for Nin
 
 ### Testing status
 
-The maintainer confirmed the 2.3a rollback was playable on Old 3DS. Newer source candidates passed focused host tests; the current candidate still needs full native/hardware regression and a clean installation test. The target is a stable 30 FPS, not a guaranteed benchmark. Original room types are inferred, not exact commercial-building distributions. Tall fence coverage depends on the local export. Some audio events use fallbacks, many specialized item interactions and recipes remain unsupported, and custom appearance options are presets rather than independent garment editing. No complete PC mod compatibility is claimed.
+Expansion 3.0b passed an automatic clean SD installation and all 12 maintainer-reported hardware smoke tests on a second Nintendo 3DS: launch, title menu, audio, character creation, new game, actor graphics, inventory icons, health/moodles, exploration, save/load, tutorial and stability. FPS and free memory were not recorded for that test; this is not exhaustive regression coverage. The target is a stable 30 FPS, not a guaranteed benchmark. Original room types are inferred, not exact commercial-building distributions. Tall fence coverage depends on the local export. Some audio events use fallbacks, many specialized item interactions and recipes remain unsupported, and custom appearance options are presets rather than independent garment editing. No complete PC mod compatibility is claimed.
 
 ## Controls guide
 
@@ -94,9 +94,22 @@ Select **Tutorial** on the title screen to learn movement, interactions, looting
 
 ## Installation on Nintendo 3DS
 
-Requirements: a homebrew-enabled Nintendo 3DS, SD card, and your own Build 41 PC copy. Use FBI for CIA or Homebrew Launcher for 3DSX. **The automatic fresh-install workflow is still being developed.** Do not download a CIA expecting it to include original game data.
+Requirements: a homebrew-enabled Nintendo 3DS, SD card, and your own Build 41 PC copy. Use FBI for CIA or Homebrew Launcher for 3DSX. **The automatic fresh-install workflow has passed testing with the private installer. The public Windows package is not yet available.** Do not download a CIA expecting it to include original game data.
 
-Planned player process: select Build 41 and the SD card in the Windows installer, click Install, then install the copied CIA through FBI. For current developer builds, see [Building and local setup](docs/BUILDING.md). Existing converted installations should back up saves before upgrading.
+### Windows installer instructions (for the upcoming public pre-alpha)
+
+1. Obtain a legitimate matching Project Zomboid Build 41 installation (Build 42 is unsupported).
+2. On Windows x64, extract the complete installer ZIP from Releases when it becomes available.
+3. Insert an initialized, homebrew-enabled 3DS SD card and open `Install Project Zomboid 3DS.cmd`.
+4. Select the PC game folder and SD drive, then click Install. Do not disconnect the SD card during conversion or copying.
+5. Safely eject the SD card, insert it in the console and install the CIA from `cias` using FBI.
+6. Launch from the HOME Menu.
+
+**Installation time:** allow approximately 25 minutes or longer for the initial conversion and copy, depending on hardware. This is an estimate, not a measured fresh portable installation. The private installer took 7 minutes 9 seconds with cached assets and copied approximately 5.02 GiB. Allow at least 20 GiB free PC workspace and 8 GiB free SD storage as practical minimums. Keep the PC conversion cache for compatible future updates. The current installer refuses to overwrite existing Zomboid folders; back up saves before upgrades.
+
+**Pre-alpha limitations:** single-player only; no vehicles; 51 unresolved map sprite names and 14 missing audio roles in the tested conversion; many PC mechanics and recipes remain incomplete. A portable ZIP with a double-click launcher has been built, but has not yet passed a full clean-Windows test. Do not treat the private CIA as a standalone player download.
+
+For current developer builds, see [Building and local setup](docs/BUILDING.md).
 
 ```text
 sd:/
@@ -129,4 +142,4 @@ This is a separate native reimplementation, not a fork of Fallout 2 Community Ed
 
 ## License and original game assets
 
-The repository is staged privately while source provenance and license terms are reviewed. See [LICENSE.md](LICENSE.md). Original Project Zomboid assets, branding owned by third parties, and locally generated game data are not included. An explicit source license and redistribution audit are required before the public release.
+The source repository is public while source provenance and license terms are reviewed; the playable release remains unpublished. See [LICENSE.md](LICENSE.md). Original Project Zomboid assets, branding owned by third parties, and locally generated game data are not included. An explicit source license and redistribution audit are required before the public release.
