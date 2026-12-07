@@ -2,9 +2,9 @@
 
 An unofficial native engine reimplementation of Project Zomboid Build 41 for Nintendo 3DS, maintained by **Nookitlicious**. Focused on Old Nintendo 3DS performance, dual-screen controls, original game assets and single-player survival.
 
-**Current development candidate:** Expansion 3.0b (pre-alpha). **Windows installer:** portable Windows x64 release candidate (not yet published). [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
+**Current development candidate:** Expansion 3.0c (pre-alpha; maintainer hardware-tested). **Windows installer:** independently versioned Installer & Updater v1.0 Beta (prepared for release). [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
 
-> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. The clean SD installation has passed hardware testing; the public portable package is awaiting clean-Windows validation and distribution review. The CIA alone cannot run without converted game data.
+> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. A private clean SD installation has passed hardware testing. The new portable installer beta awaits independent Windows validation and distribution review. The CIA alone cannot run without converted game data.
 
 ## Features
 
@@ -92,32 +92,54 @@ Open **Controls** on the main menu or in Options for the in-game guide. Controls
 
 Select **Tutorial** on the title screen to learn movement, interactions, looting, combat, health and crafting while playing a new survivor. Requires an empty world slot. The guide is optional and is not the original PC tutorial scenario.
 
-## Installation on Nintendo 3DS
+## Universal Installer & Updater
 
-Requirements: a homebrew-enabled Nintendo 3DS, SD card, and your own Build 41 PC copy. Use FBI for CIA or Homebrew Launcher for 3DSX. **The automatic fresh-install workflow has passed testing with the private installer. The public Windows package is not yet available.** Do not download a CIA expecting it to include original game data.
+**Windows x64 — v1.0 Beta (prepared for release).** [Installer and game downloads — GitHub Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases)
 
-### Windows installer instructions (for the upcoming public pre-alpha)
+A single reusable PC application for installing, updating and repairing Project Zomboid 3DS. It is versioned separately from the game: keep the installer and reuse it for future compatible releases instead of downloading a new installer each time. It checks published game compatibility manifests and verifies CIA downloads. This generation requires a published compatible 3.0c or later release; it does not install 3.0b. Incompatible data formats may require a new installer or migration.
 
-1. Obtain a legitimate matching Project Zomboid Build 41 installation (Build 42 is unsupported).
-2. On Windows x64, extract the complete installer ZIP from Releases when it becomes available.
-3. Insert an initialized, homebrew-enabled 3DS SD card and open `Install Project Zomboid 3DS.cmd`.
-4. Select the PC game folder and SD drive, then click Install. Do not disconnect the SD card during conversion or copying.
-5. Safely eject the SD card, insert it in the console and install the CIA from `cias` using FBI.
-6. Launch from the HOME Menu.
+| Action | What it does |
+| --- | --- |
+| Install Game | Converts assets from your own matching Build 41 PC copy and prepares a fresh 3DS SD card. |
+| Update Game | Checks GitHub for a compatible release, backs up saves off-card and stages a verified CIA. Existing compatible assets are reused; the first update may need original Build 41 files to prepare stair data. |
+| Repair Game | Restores known game assets from a complete matching local PC conversion cache, backing up replaced assets and saves. |
+| Check for Updates / Refresh Game Notice | Checks the public release and refreshes the in-game update notice on the SD card. No live updater runs on the console. |
 
-**Installation time:** allow approximately 25 minutes or longer for the initial conversion and copy, depending on hardware. This is an estimate, not a measured fresh portable installation. The private installer took 7 minutes 9 seconds with cached assets and copied approximately 5.02 GiB. Allow at least 20 GiB free PC workspace and 8 GiB free SD storage as practical minimums. Keep the PC conversion cache for compatible future updates. The current installer refuses to overwrite existing Zomboid folders; back up saves before upgrades.
+**Requirements:** Windows x64, a homebrew-enabled Nintendo 3DS with FBI, an initialized SD card, your own legally obtained Project Zomboid Build 41 PC installation (Steam is the tested development asset source; GOG is unverified), and internet access to download releases. Build 42 is unsupported. Allow at least 20 GiB free PC workspace and 8 GiB free SD space. Keep the local conversion cache for future updates and repairs.
 
-**Pre-alpha limitations:** single-player only; no vehicles; 51 unresolved map sprite names and 14 missing audio roles in the tested conversion; many PC mechanics and recipes remain incomplete. A portable ZIP with a double-click launcher has been built, but has not yet passed a full clean-Windows test. Do not treat the private CIA as a standalone player download.
+### First installation
 
-For current developer builds, see [Building and local setup](docs/BUILDING.md).
+1. Download the Installer & Updater ZIP from the Releases page once the beta is published. Extract the complete ZIP to your PC.
+2. Insert your 3DS SD card in your PC and double-click `Install Project Zomboid 3DS.cmd`.
+3. Select your Build 41 game folder and the root of your 3DS SD card.
+4. Select **Install Game**, click **Start Selected Action** and confirm the SD card. Do not remove it while conversion or copying is running.
+5. After successful completion, safely eject the card, return it to the 3DS and install the staged CIA from `cias` using FBI.
+6. Launch Project Zomboid 3DS from the HOME Menu.
+
+Allow approximately 25 minutes or longer for initial conversion and copying; actual time depends on the PC and SD card. The estimate is not a measured clean-Windows benchmark. The CIA alone is not a complete installation and does not replace the original PC game.
+
+### Updating an existing installation
+
+1. Back up your saves off-card before using this beta. Insert the existing 3DS SD card in your PC.
+2. Open the same installer, select your SD card and the matching Build 41 folder if requested.
+3. Choose **Update Game** and click **Start Selected Action**. Compatible assets are reused; the tool checks the published manifest and backs up saves before staging.
+4. When complete, safely eject the SD card and install the newly staged CIA using FBI. The updater does not automatically install it on the console.
+
+### Repairing or checking for updates
+
+Use **Repair Game** only with a complete matching PC conversion cache. Use **Check for Updates / Refresh Game Notice** to check for a compatible release and refresh the title-screen notice without installing it. Never remove the SD card while an operation is in progress.
+
+**Beta status:** the portable Windows install, update and repair workflows have not yet been independently end-to-end tested. The game and installer have separate testing status. Report problems through [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues); do not upload commercial game files or personal saves.
+
+For manual developer builds, see [Building and local setup](docs/BUILDING.md).
 
 ```text
 sd:/
 ├── 3ds/
-│   ├── zomboid3ds261/           # locally prepared original art/audio and World261
-│   └── zomboid3ds-dev10-gameplay/ # World12, actor atlases, icons, saves and 3DSX
+│   ├── zomboid3ds261/            # locally prepared original art/audio and World261
+│   └── zomboid3ds-dev10-gameplay/ # World12, actor atlases, icons and saves
 └── cias/
-    └── Project-Zomboid-Dev12.0-Expansion3.0b.cia
+    └── Project-Zomboid-Dev12.0-Expansion3.0c.cia
 ```
 
 ## Build from source (CIA and 3DSX)
@@ -142,4 +164,4 @@ This is a separate native reimplementation, not a fork of Fallout 2 Community Ed
 
 ## License and original game assets
 
-The source repository is public while source provenance and license terms are reviewed; the playable release remains unpublished. See [LICENSE.md](LICENSE.md). Original Project Zomboid assets, branding owned by third parties, and locally generated game data are not included. An explicit source license and redistribution audit are required before the public release.
+The source repository is public while source provenance and license terms are reviewed. See Releases for available downloads. See [LICENSE.md](LICENSE.md). Original Project Zomboid assets, branding owned by third parties, and locally generated game data are not included. Source licensing and redistribution review remain outstanding.
