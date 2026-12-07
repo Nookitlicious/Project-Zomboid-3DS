@@ -2,9 +2,9 @@
 
 An unofficial native engine reimplementation of Project Zomboid Build 41 for Nintendo 3DS, maintained by **Nookitlicious**. Focused on Old Nintendo 3DS performance, dual-screen controls, original game assets and single-player survival.
 
-**Current development candidate:** Expansion 3.0c (pre-alpha; maintainer hardware-tested). **Windows installer:** independently versioned Installer & Updater v1.0 Beta (prepared for release). [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
+**Current public game:** [Expansion 3.0c (pre-alpha)](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/tag/v3.0c-prealpha), maintainer hardware-tested. **Windows installer:** [Universal Installer & Updater v1.0 Beta](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/tag/installer-v1.0-beta), independently versioned and experimental. [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues) · [Build from source](docs/BUILDING.md).
 
-> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. A private clean SD installation has passed hardware testing. The new portable installer beta awaits independent Windows validation and distribution review. The CIA alone cannot run without converted game data.
+> A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. A private clean SD installation has passed hardware testing. The published portable installer beta still awaits independent Windows validation and completion of distribution review. The CIA alone cannot run without converted game data.
 
 ## Features
 
@@ -16,7 +16,16 @@ An unofficial native engine reimplementation of Project Zomboid Build 41 for Nin
 - Simplified farming, fishing, foraging, generators, rain collectors and base construction; 90-minute active real-time default in-game day.
 - Original music and effects conversion, guided tutorial and persistent world saves. Vehicles and multiplayer are not included.
 
-## What's new in Expansion 3.0b
+## What's new in Expansion 3.0c
+
+- Improved world streaming and frame pacing, with reused read-only cell handles and fewer redundant simulation lookups.
+- Restored original synchronous actor rendering and weapon-holding poses; improved stair links and upper-floor visibility.
+- Expanded contextual actions, item sorting, favorites, bulk transfers, food freshness, clothing condition, wound treatment, watches, alarms and survival interactions.
+- Retains the existing full Kentucky export, asset registry and compatible saves. No vehicles or multiplayer.
+
+See the [3.0c release notes](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/tag/v3.0c-prealpha) for feature details and limitations.
+
+## Previous release: Expansion 3.0b
 
 - Tall-fence traversal using original climbable fence metadata; ordinary walls remain blocked.
 - Cloth scraps and ripped sheets can be used as dressings; cloth remains a crafting material.
@@ -24,6 +33,8 @@ An unofficial native engine reimplementation of Project Zomboid Build 41 for Nin
 - Retains integrated 3.0 sandbox, perception, loot inference and crafting changes plus 2.8 survival and audio updates.
 
 ### Testing status
+
+The final Expansion 3.0c candidate passed all 8 maintainer-reported Old 3DS checks: existing saves, zombie graphics, weapon poses, exploration, combat, chunk crossing, stairs/fences and stability. Observed gameplay FPS was 30–47, with 6.1 MiB free linear memory. These are session observations, not guaranteed minimums; opening the map may briefly reduce FPS. All-map stair and visibility coverage has not been exhaustively tested. Do not downgrade migrated saves to 3.0b.
 
 Expansion 3.0b passed an automatic clean SD installation and all 12 maintainer-reported hardware smoke tests on a second Nintendo 3DS: launch, title menu, audio, character creation, new game, actor graphics, inventory icons, health/moodles, exploration, save/load, tutorial and stability. FPS and free memory were not recorded for that test; this is not exhaustive regression coverage. The target is a stable 30 FPS, not a guaranteed benchmark. Original room types are inferred, not exact commercial-building distributions. Tall fence coverage depends on the local export. Some audio events use fallbacks, many specialized item interactions and recipes remain unsupported, and custom appearance options are presets rather than independent garment editing. No complete PC mod compatibility is claimed.
 
@@ -94,7 +105,9 @@ Select **Tutorial** on the title screen to learn movement, interactions, looting
 
 ## Universal Installer & Updater
 
-**Windows x64 — v1.0 Beta (prepared for release).** [Installer and game downloads — GitHub Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases)
+**Windows x64 — v1.0 Beta (published experimental pre-release).**
+
+[Download Installer & Updater ZIP](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/download/installer-v1.0-beta/Project-Zomboid-3DS-Installer-Updater-v1.0-beta.zip) · [Installer release notes, checksums and dependency inventory](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/tag/installer-v1.0-beta) · [Game release](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/tag/v3.0c-prealpha)
 
 A single reusable PC application for installing, updating and repairing Project Zomboid 3DS. It is versioned separately from the game: keep the installer and reuse it for future compatible releases instead of downloading a new installer each time. It checks published game compatibility manifests and verifies CIA downloads. This generation requires a published compatible 3.0c or later release; it does not install 3.0b. Incompatible data formats may require a new installer or migration.
 
@@ -109,7 +122,7 @@ A single reusable PC application for installing, updating and repairing Project 
 
 ### First installation
 
-1. Download the Installer & Updater ZIP from the Releases page once the beta is published. Extract the complete ZIP to your PC.
+1. Download the [Installer & Updater ZIP](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases/download/installer-v1.0-beta/Project-Zomboid-3DS-Installer-Updater-v1.0-beta.zip). Extract the complete ZIP to your PC.
 2. Insert your 3DS SD card in your PC and double-click `Install Project Zomboid 3DS.cmd`.
 3. Select your Build 41 game folder and the root of your 3DS SD card.
 4. Select **Install Game**, click **Start Selected Action** and confirm the SD card. Do not remove it while conversion or copying is running.
@@ -144,7 +157,7 @@ sd:/
 
 ## Build from source (CIA and 3DSX)
 
-The native target uses `Makefile.dev10`, devkitARM/libctru, citro2d/citro3d, zlib and the 3DS packaging tools. The current source requires locally generated Build 41 metadata and locally supplied packaging art. These are intentionally excluded. See [the developer guide](docs/BUILDING.md) for commands and outstanding converter dependencies. Host regression tests use synthetic fixtures; never use those in a playable release.
+The native target uses `Makefile.dev10`, devkitARM/libctru, citro2d/citro3d, zlib and the 3DS packaging tools. The developer source requires locally generated Build 41 metadata and locally supplied packaging art. The public source snapshot and auto-generated tag archives should not be assumed to reproduce the frozen 3.0c CIA; curated 3.0c source publication and provenance review remain outstanding. These are intentionally excluded. See [the developer guide](docs/BUILDING.md) for commands and outstanding converter dependencies. Host regression tests use synthetic fixtures; never use those in a playable release.
 
 ## Reporting bugs and contributing
 
