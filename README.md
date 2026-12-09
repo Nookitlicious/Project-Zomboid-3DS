@@ -6,6 +6,12 @@ An unofficial native engine reimplementation of Project Zomboid Build 41 for Nin
 
 > A legally obtained PC copy of Project Zomboid Build 41 is required. This is not an official port or a complete Build 41 implementation. A private clean SD installation has passed hardware testing. The published portable installer beta still awaits independent Windows validation and completion of distribution review. The CIA alone cannot run without converted game data.
 
+## Community & Support
+
+**[Join the Project Zomboid 3DS Discord](https://discord.gg/GjMYQ8hm4j)** — our community for development announcements, installation and gameplay help, bug reports, feature suggestions, hardware testing, screenshots and gameplay discussions.
+
+You can also report reproducible bugs through [GitHub Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues).
+
 ## Features
 
 - Full Kentucky world export, chunk streaming and floor-aware exploration; original graphics and audio converted from the player's PC copy.
