@@ -1,0 +1,51 @@
+name: Alpha 1 macOS launchers
+on:
+  push:
+    branches: [alpha1-macos-launcher-build]
+permissions:
+  contents: read
+jobs:
+  mac-launcher:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            architecture: arm64
+            label: Apple-Silicon
+          - runner: macos-15-intel
+            architecture: x86_64
+            label: Intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check architecture and Tk
+        env:
+          EXPECTED_ARCH: ${{ matrix.architecture }}
+        run: |
+          test "$(uname -m)" = "$EXPECTED_ARCH"
+          python3 -c 'import platform, os, tkinter; assert platform.machine() == os.environ["EXPECTED_ARCH"]; print(platform.machine(), tkinter.TkVersion)'
+      - name: Build launcher and run engine tests
+        run: bash Build-Native-Launcher.sh
+      - name: Verify and package the launcher only
+        env:
+          EXPECTED_ARCH: ${{ matrix.architecture }}
+        run: |
+          app='dist/Project Zomboid 3DS.app'
+          test -d "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/Project Zomboid 3DS")" = "$EXPECTED_ARCH"
+          codesign --verify --deep --strict "$app"
+          tar -czf launcher.tar.gz -C dist 'Project Zomboid 3DS.app' Native-Build-Dependencies.txt
+          shasum -a 256 launcher.tar.gz > launcher.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alpha1-macOS-${{ matrix.label }}-launcher
+          path: |
+            launcher.tar.gz
+            launcher.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7

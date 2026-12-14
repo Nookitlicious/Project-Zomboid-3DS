@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "baseline": "Rolling Scene, owner hardware pass",
+  "status": "private_clean_export_verified",
+  "archive": "Alpha1-Private-Clean-Distribution.zip",
+  "archive_bytes": 3932379361,
+  "archive_sha256": "fe83dff509dd68cc7494078b481bb798150c09facf1047b016042e8075e7c39c",
+  "asset_files": 17729,
+  "asset_bytes": 5659279113,
+  "cia_sha256": "19641653ed85267841a9847fea087a3cfb41dc481b2714f1d7b18b556bbe7e92",
+  "excluded_files": 75,
+  "excluded_bytes": 23124054,
+  "excluded_counts": {
+    "nonruntime_report": 30,
+    "old_executable": 3,
+    "diagnostic": 29,
+    "personal": 13
+  },
+  "publication_verified": 333,
+  "sd_writes": 0,
+  "public_redistribution_approved": false,
+  "clean_install_hardware_tested": false,
+  "note": "All retained asset bytes verified against exported copies; 333 publication assets also verified against preparation hashes. Other source assets were not compared to an independent pristine reference. Personal backup stays on PC."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "media/models_X/Skinned/FemaleBody.X",
+    "bytes": 207605,
+    "sha256": "7c063a8f4149a9b6a2fd5acfab236b0b69f8742792bdf52103de77c2c4f619c4"
+  },
+  {
+    "path": "media/models_X/Skinned/MaleBody.X",
+    "bytes": 198643,
+    "sha256": "b4a53295b9604293269ef0949729d8fd398c4fa61d2a58f4ead29121769590a6"
+  },
+  {
+    "path": "media/anims_X/Bob/Bob_Asleep.X",
+    "bytes": 203675,
+    "sha256": "0a768837ab5b27974001e59edad9e043f1b811907b9a966312cbd8078ea896dd"
+  },
+  {
+    "path": "media/anims_X/Bob/Bob_AttackHandgun.X",
+    "bytes": 164691,
+    "sha256": "2febe85a02fd1759f8295204222774bc657d8f7ec7cf03cb7067dd8b154538d1"
+  }
+]
