@@ -17,27 +17,27 @@ Expansion 5.0 is the next major milestone following Expansion 4.1b Pre-Alpha, br
 - Real-time skeletal player animation with original-model geometry and layered clothing and equipment.
 - Improved character movement, facing, proportions and weapon poses.
 - Sharper character creation previews, faster appearance changes, more hair colors and selectable shoes.
-- Expanded wardrobe and equipment rendering.
+- Expanded wardrobe and equipment rendering, shared skeleton animation, clothing-layer handling and distance-aware movement.
 - Improved vehicle graphics, while retaining the vehicle mechanics interface.
 - Improved terrain, furniture and building streaming to reduce missing or late-appearing scenery.
-- Expanded inventory graphics and improved item dragging.
+- Expanded inventory graphics, representative fallbacks for missing original icons, improved item dragging and corrected texture allocation.
 
 ### Interface and survival
 
 - Redesigned touch-screen action menus and context-sensitive nearby interactions.
 - Dedicated survival interfaces, improved inventory scrolling and multi-item selection.
-- Exercise, Fitness progression, muscle strain and recovery.
-- Expanded nutrition, sickness and medical treatment, including clean-water wound rinsing.
+- Squats, push-ups, Fitness progression, muscle strain and recovery through rest or sleep.
+- Separate nutrition tracking, persistent stomach sickness from unsafe food/water and clean-water wound rinsing.
 - Expanded crafting and survival interactions.
 - Improved tutorial readability across the 175-mission guided tutorial.
-- Major loot distribution overhaul based on Build 41 room and container data.
+- Major loot distribution overhaul based on Build 41 room and container data: 151,276 of 156,319 identified container records have candidate bindings (96.8%); unsupported rules retain fallback behavior.
 - Improved container interaction and accessibility.
 
 ### Language, loading and performance
 
-- English and Spanish language options, including translated item names and tutorial instructions.
-- Automatic loading screen with rotating survival hints.
-- Initial scenery and player clothing are prepared before entering gameplay.
+- English and Spanish language options, including 2,282 item names and all 175 tutorial lessons. Some dynamic text remains unverified.
+- Automatic loading screen before the original introduction, with rotating survival hints and a GitHub bug-report link.
+- Initial scenery and player clothing are prepared before entering gameplay; visible scenery is managed in a rolling texture cache, without reducing sprite resolution or forcing a different zoom.
 - Lossless asset compression, reduced duplicate data and a consolidated installation folder.
 - Extensive memory management and streaming improvements targeting Old 3DS.
 
