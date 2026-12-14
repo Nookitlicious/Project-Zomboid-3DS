@@ -38,13 +38,20 @@ def find_destinations():
     return [p for p in roots if (p/'Nintendo 3DS').is_dir() and (p/'3ds').is_dir()]
 
 
-def bundled_package():
+def bundled_package(allow_picker=False):
     if getattr(sys,'frozen',False) and (core.HERE/'embedded-required.txt').exists():
         if (core.HERE/'embedded-required.txt').read_text(encoding='utf-8').strip()=='mac-resource-v1':
             if sys.platform!='darwin':raise ValueError('Wrong installer platform')
-            p=Path(sys.executable).resolve().parent.parent/'Resources'/'installation-data.zip'
+            app=Path(sys.executable).resolve().parent.parent.parent
             report,_=core.load_release()
-            if not p.is_file() or p.stat().st_size!=report['archive_bytes']:raise ValueError('Installation files missing or damaged')
+            # Keep the large ZIP next to the signed .app, not inside its seal.
+            candidates=[app.parent/'installation-data.zip',app/'Contents/Resources/installation-data.zip']
+            p=next((x for x in candidates if x.is_file() and x.stat().st_size==report['archive_bytes']),None)
+            if p is None and allow_picker:
+                # Finder translocation or a moved app can hide the sibling path.
+                selected=filedialog.askopenfilename(title='Locate included installation-data.zip',filetypes=[('Installation data','installation-data.zip')])
+                if selected:p=Path(selected)
+            if p is None or not p.is_file() or p.stat().st_size!=report['archive_bytes']:raise ValueError('Installation files missing or damaged. Extract the entire download and keep installation-data.zip next to the app.')
             return EmbeddedArchive(p,0,report['archive_bytes'],report['archive_sha256'])
         bundle=locate(Path(sys.executable))
         if bundle is None:raise ValueError('Installation files missing or damaged')
@@ -94,7 +101,7 @@ class App:
     f=ttk.Frame(self.root,padding=22);f.pack(fill='both',expand=True);f.columnconfigure(0,weight=1)
     top=ttk.Frame(f);top.grid(row=0,column=0,sticky='ew');ttk.Label(top,text='NOOKITLICIOUS',style='Hint.TLabel').pack(side='left');self.lang=ttk.Combobox(top,textvariable=self.language,values=['English','Español'],state='readonly',width=12);self.lang.pack(side='right');self.lang.bind('<<ComboboxSelected>>',lambda e:self.refresh())
     ttk.Label(f,text='PROJECT ZOMBOID 3DS',style='Header.TLabel').grid(row=1,column=0,sticky='w');self.loc(ttk.Label(f,style='Hint.TLabel'),'Universal Installer Beta 1.0',prefix='Expansion 5.0 — Alpha 1 | ').grid(row=2,column=0,sticky='w',pady=(0,12))
-    game=find_game();self.game=tk.StringVar(value=str(game or ''));choices=find_destinations();self.dest=tk.StringVar(value=str(choices[0]) if len(choices)==1 else '');self.bundled=bundled_package();self.package=tk.StringVar(value=str(self.bundled or Path.home()/'Downloads/Zomboid50-Alpha1-Distribution/Alpha1-Private-Clean-Distribution.zip'));self.back=tk.StringVar(value=str(Path.home()/'Documents/Zomboid3DS-Backups'))
+    game=find_game();self.game=tk.StringVar(value=str(game or ''));choices=find_destinations();self.dest=tk.StringVar(value=str(choices[0]) if len(choices)==1 else '');self.bundled=bundled_package(allow_picker=True);self.package=tk.StringVar(value=str(self.bundled or Path.home()/'Downloads/Zomboid50-Alpha1-Distribution/Alpha1-Private-Clean-Distribution.zip'));self.back=tk.StringVar(value=str(Path.home()/'Documents/Zomboid3DS-Backups'))
     for i,(label,var,isfile) in enumerate([('Original Build 41 folder',self.game,False),('SD card or export folder',self.dest,False),('Installation file or authorized HTTPS URL',self.package,True),('PC backup location',self.back,False)]):
         row=3+i*2
         if isfile and self.bundled:continue
@@ -198,6 +205,12 @@ def self_test(path):
 
 if __name__=='__main__':
     if len(sys.argv)==3 and sys.argv[1]=='--self-test':sys.exit(self_test(sys.argv[2]))
-    elif len(sys.argv)==1:App().root.mainloop()
+    elif len(sys.argv)==1:
+        try:App().root.mainloop()
+        except ValueError as exc:
+            if tk._default_root is not None:
+                messagebox.showerror('Project Zomboid 3DS',str(exc));tk._default_root.destroy()
+            else:raise
+            sys.exit(1)
     else:sys.exit(2)
 
