@@ -6,7 +6,7 @@ import installer_core as c
 def val(b):return len(b),hashlib.sha256(b).hexdigest()
 class Tests(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.sd=self.root/'sd';self.sd.mkdir();self.back=self.root/'backup';self.z=self.root/'dist.zip';self.data={c.CANON+'/layout50.ready':c.MARKER,c.CANON+'/gameplay/world261/required.bin':b'needed',c.CIA:b'cia'}
+  self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name).resolve();self.sd=self.root/'sd';self.sd.mkdir();self.back=self.root/'backup';self.z=self.root/'dist.zip';self.data={c.CANON+'/layout50.ready':c.MARKER,c.CANON+'/gameplay/world261/required.bin':b'needed',c.CIA:b'cia'}
   with zipfile.ZipFile(self.z,'w') as z:
    for n,b in self.data.items():z.writestr(n,b)
   self.release=({'archive_bytes':self.z.stat().st_size,'archive_sha256':c.sha(self.z)}, {n:val(b) for n,b in self.data.items()})
