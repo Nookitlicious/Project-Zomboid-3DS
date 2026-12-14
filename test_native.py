@@ -33,3 +33,17 @@ class Native(unittest.TestCase):
    p=Path(d);here=p/'frameworks';here.mkdir();(here/'embedded-required.txt').write_text('mac-resource-v1');app=p/'Installer.app/Contents';(app/'MacOS').mkdir(parents=True);(app/'Resources').mkdir();archive=app/'Resources/installation-data.zip';archive.write_bytes(b'1234')
    with patch.object(core,'HERE',here),patch.object(core,'load_release',return_value=({'archive_bytes':4,'archive_sha256':core.sha(archive)},{})),patch.object(installer.sys,'frozen',True,create=True),patch.object(installer.sys,'platform','darwin'),patch.object(installer.sys,'executable',str(app/'MacOS/Installer')):
     self.assertEqual(core.sha(installer.bundled_package()),core.sha(archive))
+
+
+ def test_mac_sibling_lookup_and_picker(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d);here=p/'frameworks';here.mkdir();(here/'embedded-required.txt').write_text('mac-resource-v1');app=p/'Installer.app/Contents';(app/'MacOS').mkdir(parents=True);archive=p/'installation-data.zip';archive.write_bytes(b'1234');digest=core.sha(archive)
+   with patch.object(core,'HERE',here),patch.object(core,'load_release',return_value=({'archive_bytes':4,'archive_sha256':digest},{})),patch.object(installer.sys,'frozen',True,create=True),patch.object(installer.sys,'platform','darwin'),patch.object(installer.sys,'executable',str(app/'MacOS/Installer')):
+    self.assertEqual(core.sha(installer.bundled_package()),digest)
+    moved=p/'moved.zip';archive.rename(moved)
+    with self.assertRaises(ValueError):installer.bundled_package()
+    with patch.object(installer.filedialog,'askopenfilename',return_value=str(moved)):
+     self.assertEqual(core.sha(installer.bundled_package(allow_picker=True)),digest)
+    moved.write_bytes(b'bad')
+    with patch.object(installer.filedialog,'askopenfilename',return_value=str(moved)):
+     with self.assertRaises(ValueError):installer.bundled_package(allow_picker=True)
