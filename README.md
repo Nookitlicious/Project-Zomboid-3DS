@@ -1,79 +1,173 @@
 # Project Zomboid 3DS
 
-An unofficial native reimplementation of Project Zomboid Build 41 for Nintendo 3DS, maintained by **Nookitlicious**. Designed around Old 3DS hardware, dual-screen controls and single-player survival.
+**Expansion 5.0 — Alpha 1**
 
-## Expansion 5.0 — Alpha 1
+An unofficial native reimplementation of Project Zomboid Build 41 for the Nintendo 3DS family, developed by **Nookitlicious**. Explore Kentucky, scavenge for supplies, fight zombies, build a shelter and survive — with dual-screen controls and a focus on Old Nintendo 3DS hardware.
 
-> Private release candidate. Testing is in progress. The game has passed maintainer hardware testing; the Windows installer has completed a clean installation and an upgrade. Linux and macOS builds are not yet verified or available. Do not redistribute test downloads. No public release has been approved.
+[Downloads & releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) · [Full changelog](docs/ALPHA1-CHANGELOG.md) · [Discord community](https://discord.gg/GjMYQ8hm4j) · [Report a bug](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues)
 
-- [Releases](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases)
-- [What's new since Expansion 4.1b](docs/ALPHA1-CHANGELOG.md)
-- [Private tester instructions](docs/ALPHA1-TESTING.md)
-- [Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues)
-- [Discord](https://discord.gg/GjMYQ8hm4j)
+> **Alpha software:** This is an independent fan project, not an official port or a complete implementation of the PC game. A legally obtained copy of Project Zomboid Build 41 is required.
 
-## Features
+## What's new in Expansion 5.0?
 
-- Full Kentucky world export, exploration, buildings and floor-aware interactions.
-- Real-time skeletal player rendering using original-model geometry prepared locally, with clothing and equipment support and expanded character creation.
-- Zombies, combat, shoving, stomping, vehicles and vehicle mechanics.
-- Dual-screen HUD, contextual actions, inventory, health, crafting and map.
-- Survival systems including hunger, thirst, exercise, muscle strain, nutrition, illness, medical treatment and a subset of crafting, construction and advanced survival interactions.
-- Guided 175-mission tutorial, persistent saves and a 90-minute default in-game day.
+Expansion 5.0 is the next major milestone following Expansion 4.1b Pre-Alpha, bringing substantial changes to graphics, survival, interfaces, performance and installation.
+
+### Characters and graphics
+
+- Real-time skeletal player animation with original-model geometry and layered clothing and equipment.
+- Improved character movement, facing, proportions and weapon poses.
+- Sharper character creation previews, faster appearance changes, more hair colors and selectable shoes.
+- Expanded wardrobe and equipment rendering.
+- Improved vehicle graphics, while retaining the vehicle mechanics interface.
+- Improved terrain, furniture and building streaming to reduce missing or late-appearing scenery.
+- Expanded inventory graphics and improved item dragging.
+
+### Interface and survival
+
+- Redesigned touch-screen action menus and context-sensitive nearby interactions.
+- Dedicated survival interfaces, improved inventory scrolling and multi-item selection.
+- Exercise, Fitness progression, muscle strain and recovery.
+- Expanded nutrition, sickness and medical treatment, including clean-water wound rinsing.
+- Expanded crafting and survival interactions.
+- Improved tutorial readability across the 175-mission guided tutorial.
+- Major loot distribution overhaul based on Build 41 room and container data.
+- Improved container interaction and accessibility.
+
+### Language, loading and performance
+
 - English and Spanish language options, including translated item names and tutorial instructions.
-- Automatic loading screen with survival hints and a bug-report link; improved scenery streaming and inventory graphics.
-- Reduced storage footprint through asset compression and consolidation.
+- Automatic loading screen with rotating survival hints.
+- Initial scenery and player clothing are prepared before entering gameplay.
+- Lossless asset compression, reduced duplicate data and a consolidated installation folder.
+- Extensive memory management and streaming improvements targeting Old 3DS.
 
-This is an Alpha, not a complete implementation of the PC game. Some original art, animation combinations, loot rules, specialized interactions and translated dynamic text remain incomplete or unverified. Animals, basements, multiplayer and full PC mod compatibility are not included.
+See the [complete Expansion 5.0 changelog](docs/ALPHA1-CHANGELOG.md) for additional details and limitations.
 
-## Universal Installer Beta 1.0
+## Game features
 
-| Platform | Status |
+| Feature | Description |
 | --- | --- |
-| Windows | Maintainer clean installation and upgrade completed; further tester launch checks pending |
-| Linux | Build preparation; no verified installer yet |
-| macOS | Build preparation; no verified installer yet |
+| World | Full Kentucky map export with streamed terrain and buildings |
+| Gameplay | Single-player survival, scavenging, combat and persistent saves |
+| Characters | Customizable survivors, clothing, equipment and weapons |
+| Vehicles | Driving, storage and vehicle mechanics |
+| Survival | Food, water, medical treatment, nutrition, exercise and environmental interactions |
+| Crafting | A selection of crafting, construction, farming, fishing and other survival systems |
+| Tutorial | Guided 175-mission tutorial |
+| Controls | Dual-screen gameplay with physical controls and touch menus |
+| Languages | English and Spanish |
+| Default day length | 90 minutes of active real time per in-game day |
 
-The installer is intended to support arbitrary game paths and SD drive letters, verify matching Build 41 files, install directly to the destination, preserve recognized saves and settings, reuse unchanged files and retire known obsolete installation folders. It does not install the CIA automatically on the console.
+## Download and installation
 
-Requirements: a legally obtained matching PC Build 41 installation, a homebrew-enabled Nintendo 3DS/2DS with FBI, and an initialized SD card. Allow at least 8 GB free for a fresh installation; upgrades may need additional destination space until verified files replace old assets. Keep a separate copy of important saves before testing. Build 42 is not supported. Non-Steam copies are not independently verified.
+### Universal Installer Beta 1.0
 
-### Installation
+Visit the [Releases page](https://github.com/Nookitlicious/Project-Zomboid-3DS/releases) for available installers and their supported platforms. The game version and installer version are separate. Windows installation and upgrading have been tested by the maintainer. Linux and macOS support depends on the availability of verified builds.
 
-Once a test installer is available for your platform:
+The installer is designed to simplify installation, updating and repair:
 
-1. Download the authorized installer using the link provided to the testing group.
-2. Insert the SD card into your computer.
-3. Open the installer, select your original Build 41 folder and the root of your SD card. Choose a backup location outside that destination.
-4. Start installation or updating and confirm the destination and any old folders selected for cleanup. Do not disconnect the SD card during the operation.
-5. After successful verification, safely eject the card and insert it into the 3DS.
-6. Open FBI and install `Project-Zomboid-Expansion5.0-Alpha1.cia` from the `cias` folder.
-7. Launch the game from the HOME Menu.
+- Select Project Zomboid from any supported drive or folder.
+- Select your SD card or local export destination.
+- Verify matching original Build 41 files.
+- Install directly to the selected destination.
+- Reuse compatible files on updates and repair missing or damaged assets.
+- Preserve recognized saves and settings, and retire known obsolete Zomboid folders after verification.
+- Use the graphical installer without manual conversion commands.
 
-The same CIA is used on every PC platform. The CIA alone is not a complete installation. The target layout is `3ds/zomboid3ds/` plus the CIA under `cias/`.
+### Requirements
 
-### Testing and performance
+- A homebrew-enabled Nintendo 3DS or 2DS with FBI installed.
+- A legally obtained PC installation of Project Zomboid **Build 41**. Build 42 is not supported.
+- An initialized SD card with at least **8 GB of free space** for a fresh installation. Upgrading may require additional temporary space on the destination.
+- A computer running an operating system supported by the selected installer.
 
-Maintainer-reported Windows test times: clean installation **2:42**; major upgrade **18:58** following an installer settings-conflict fix. These are individual observations, not guaranteed times. Save migration and legacy removal should be checked by testers; a conflicting actual save can stop an update for safety. No full backup of replaced game assets is promised. Back up any custom files separately.
+Steam is the tested original game source. Other legitimate installations may work if they pass file verification.
 
-Old 3DS is the primary performance target. The current candidate passed maintainer gameplay and rolling scenery feedback; no exhaustive all-map or independent hardware regression is claimed. Report console type and game/installer version with issues.
+### First installation
+
+1. Download the installer for your platform from the available release links.
+2. Insert the 3DS SD card into your computer.
+3. Open the installer and select your original Build 41 game folder.
+4. Select the root of your SD card and a separate backup location.
+5. Choose **Install** and follow the prompts. Do not remove the SD card while the installer is working.
+6. Once installation is verified, safely eject the card and return it to the console.
+7. Open FBI and install the Expansion 5.0 Alpha 1 CIA located in the `cias` folder.
+8. Launch Project Zomboid from your HOME Menu.
+
+The CIA alone is not a complete installation. Required game data must also be prepared on the SD card.
+
+### Updating or repairing
+
+Back up important saves and custom files before updating. Close the game and insert the existing SD card into your computer. Open the appropriate installer, select **Update** or **Repair**, and follow its instructions. The installer preserves recognized personal data and checks replacement files before retiring known legacy folders. Conflicting actual saves may require manual resolution. After completion, install the new CIA through FBI if instructed.
+
+The canonical game folder is `3ds/zomboid3ds/`. Do not manually delete its required base or world data.
+
+### Installation performance
+
+Maintainer-reported Windows results:
+
+| Operation | Time |
+| --- | --- |
+| Fresh installation | 2 minutes, 42 seconds |
+| Major version upgrade | 18 minutes, 58 seconds |
+
+These measurements are individual test results, not guaranteed installation times. Performance varies with the computer, SD card, existing files and amount of data requiring verification.
 
 ## Controls
 
-Open the in-game Controls guide for the current bindings and context-specific actions. Circle Pad moves; A interacts; B runs or cancels; L aims; R stomps; Y opens nearby actions; SELECT operates the camera; the touch screen provides inventory, map and dedicated survival menus. Other actions depend on the active screen and equipment.
+The in-game Controls guide is the reference for current bindings. Controls can vary with the active menu, equipment and camera mode.
 
-## Development and previous releases
+| Control | Action |
+| --- | --- |
+| Circle Pad | Move |
+| A | Interact |
+| B | Run / cancel |
+| X | Attack |
+| L | Aim |
+| R | Stomp |
+| Y | Nearby contextual actions |
+| SELECT | Camera |
+| START | Pause / options |
+| Touchscreen | Inventory, map, hotbar and survival menus |
 
-See [Building and local setup](docs/BUILDING.md) for historical native development instructions and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance. These older build instructions do not yet reproduce the final Alpha CIA. Previous releases remain in the repository history.
+Use the tutorial to learn the controls and survival systems.
 
-## Credits and AI-assisted development
+## Hardware and performance
 
-- The Indie Stone — original Project Zomboid game, art, audio and design.
-- Nookitlicious — project maintainer, design direction, development decisions, compilation, asset preparation, hardware testing and release management.
-- devkitPro, libctru, citro2d, citro3d and tool contributors — Nintendo 3DS development ecosystem.
+Old Nintendo 3DS is the primary development and performance target. The project also targets other models in the Nintendo 3DS family. The goal is stable, playable performance on original hardware; frame rates and loading times vary by location, equipment, population and console model.
 
-This project uses maintainer-directed development and AI-assisted programming using OpenAI language models for implementation, debugging, tooling, optimization and documentation. This is a separate native reimplementation, not a fork of the original engine or Fallout 2 Community Edition. It is not endorsed by The Indie Stone or Nintendo.
+Alpha 1 has been tested on the maintainer's hardware. Not every region, item, animation combination or console configuration has been exhaustively tested.
+
+## Known limitations
+
+- Alpha software: bugs, graphical issues and incomplete mechanics may occur.
+- Single-player only; multiplayer, animals and basements are not included.
+- Not every original Build 41 item, recipe, animation, interaction or sprite is fully implemented.
+- Some loot rules and container locations remain approximate or unverified.
+- Some dynamic Spanish text may still require translation.
+- Full PC mod compatibility is not supported.
+- Back up saves before installing a major update.
+
+## Community and support
+
+Join the [Project Zomboid 3DS Discord](https://discord.gg/GjMYQ8hm4j) for announcements, help, feedback and discussion.
+
+For reproducible bugs, use [GitHub Issues](https://github.com/Nookitlicious/Project-Zomboid-3DS/issues). Include your console model, game and installer version, steps to reproduce, and relevant error messages or screenshots. Do not upload personal saves, commercial game files, credentials or identifying file paths.
+
+## Development
+
+See [Building and local setup](docs/BUILDING.md) and [Contributing](CONTRIBUTING.md). Historical build instructions do not necessarily reproduce the latest Alpha CIA. Native development uses devkitPro, devkitARM, libctru, citro2d and citro3d.
+
+## Credits
+
+- **The Indie Stone** — original Project Zomboid game, art, audio and design.
+- **Nookitlicious** — project maintainer, design direction, development, asset preparation, compilation, debugging, physical hardware testing and release management.
+- **devkitPro, libctru, citro2d, citro3d and tool contributors** — Nintendo 3DS development ecosystem.
+
+### AI-assisted development
+
+This project combines maintainer-directed development with AI-assisted programming using OpenAI language models. AI tools assist with code implementation, debugging, conversion workflows, performance optimization and documentation. Development decisions, compilation and hardware testing are directed by the project maintainer.
 
 ## License and original game assets
 
-See [LICENSE.md](LICENSE.md). Original commercial game assets and locally generated asset data are not authorized for public redistribution merely because a user owns the original game. Distribution and source provenance review remain outstanding. No unauthorized asset package or public installer link is provided here. Do not upload personal saves, commercial game files or identifying paths to Issues.
+See [LICENSE.md](LICENSE.md). Project Zomboid and its original assets belong to their respective rights holders. Ownership of the PC game does not independently authorize redistribution of commercial assets. Only appropriately authorized downloads should be distributed. This project is not affiliated with or endorsed by The Indie Stone or Nintendo.
